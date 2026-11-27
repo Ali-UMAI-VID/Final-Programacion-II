@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://b2w4f3y0rg34"]
+
+[ext_resource type="Texture2D" uid="uid://bvacmpogvq3x8" path="res://assets/Interfaz/Pantalla de Menu.png" id="1_irf0y"]
+[ext_resource type="FontFile" uid="uid://coqvoty71tt6h" path="res://assets/Interfaz/Tipografias/silkscreen/slkscre.ttf" id="2_f7460"]
+
+[node name="Menu" type="Control" unique_id=2053668262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=241496679]
+layout_mode = 0
+texture = ExtResource("1_irf0y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1598335644]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -162.0
+offset_top = -357.0
+offset_right = 158.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 36
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1027178850]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 38
+text = "Jugar"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1602050623]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 38
+text = "Jugar"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=177928058]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 38
+text = "Jugar"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2131840941]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -171.5
+offset_top = -123.0
+offset_right = 171.5
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=486599765]
+layout_mode = 2
+color = Color(0.06623773, 0.088041626, 0.16598943, 1)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer" unique_id=1805596856]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer2" unique_id=333642013]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer" unique_id=1155847419]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_f7460")
+text = "Opciones                    "
+
+[node name="Salir" type="Button" parent="PanelContainer/VBoxContainer2/HBoxContainer" unique_id=1778243185]
+layout_mode = 2
+text = "X"
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/VBoxContainer2" unique_id=2093722452]
+layout_mode = 2
+current_tab = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer2/TabContainer" unique_id=1546138293]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer2/TabContainer/VBoxContainer2" unique_id=2067379387]
+layout_mode = 2
+text = "Brillo:"
+
+[node name="Brillo" type="Button" parent="PanelContainer/VBoxContainer2/TabContainer/VBoxContainer2" unique_id=347531362]
+layout_mode = 2
+text = "Brillo"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer2/TabContainer" unique_id=1455421507]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer2/TabContainer/VBoxContainer" unique_id=1037807752]
+layout_mode = 2
+text = "Volumen:"
+
+[node name="Volumen" type="Button" parent="PanelContainer/VBoxContainer2/TabContainer/VBoxContainer" unique_id=1086925973]
+layout_mode = 2
+text = "Volumen"

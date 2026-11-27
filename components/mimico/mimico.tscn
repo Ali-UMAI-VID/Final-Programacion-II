@@ -268,7 +268,7 @@ size = Vector2(44, 44)
 [node name="Mimico" type="CharacterBody2D" unique_id=338782264]
 script = ExtResource("1_6f6h4")
 
-[node name="Animacion_mimico" type="AnimatedSprite2D" parent="." unique_id=1329762695]
+[node name="AnimacionMimico" type="AnimatedSprite2D" parent="." unique_id=1329762695]
 position = Vector2(0, -5.9604645e-08)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_vpy8e")
@@ -279,7 +279,7 @@ autoplay = "camina"
 shape = SubResource("CircleShape2D_egg6w")
 debug_color = Color(0.9014088, 0.00016306699, 0.7612454, 0.41960785)
 
-[node name="Area_Mimico" type="Area2D" parent="." unique_id=434166022 groups=["Mimico"]]
+[node name="AreaMimico" type="Area2D" parent="." unique_id=434166022 groups=["Mimico"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_Mimico" unique_id=319706801]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaMimico" unique_id=319706801]
 shape = SubResource("RectangleShape2D_oek3q")

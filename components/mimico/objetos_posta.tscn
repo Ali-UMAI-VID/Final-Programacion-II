@@ -108,12 +108,12 @@ radius = 17.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vpy8e"]
 size = Vector2(44, 44)
 
-[node name="Objetos_Posta" type="Node2D" unique_id=1214642302]
+[node name="ObjetosPosta" type="Node2D" unique_id=1214642302]
 script = ExtResource("1_f6gi3")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=71294843]
 
-[node name="Frames_objetos" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=500398021]
+[node name="FramesObjetos" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=500398021]
 position = Vector2(9.536743e-07, 9.536743e-07)
 scale = Vector2(1.7249999, 1.7249999)
 sprite_frames = SubResource("SpriteFrames_vpy8e")

@@ -1,8 +1,19 @@
 extends Node2D
+
+## Clase que representa los objetos físicos del escenario.
+##
+## Permite determinar el tipo de objeto mediante una variable
+## y modificar el frame del sprite correspondiente.
+## También ajusta la escala y posición de determinados objetos.
 class_name Objetos_reales
+
+## Identificador del tipo de objeto que determina
+## el frame correspondiente de su sprite.
 @export var tipo_objeto : int
-#@export var numero_animacion: int = 1
-@onready var frames_objetos = $StaticBody2D/Frames_objetos
+
+## Referencia a los frames del sprite del objeto,
+## ubicado dentro del StaticBody2D.
+@onready var frames_objetos = $StaticBody2D/FramesObjetos
 
 func _physics_process(delta):
 	frames_objetos.frame = tipo_objeto

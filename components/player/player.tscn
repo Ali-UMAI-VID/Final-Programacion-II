@@ -213,9 +213,9 @@ scale = Vector2(0.25, 0.25)
 script = ExtResource("1_l4t1l")
 sprite = NodePath("AnimacionJugador")
 
-[node name="Area_jugador" type="Area2D" parent="." unique_id=1775557232 groups=["Jugador"]]
+[node name="AreaJugador" type="Area2D" parent="." unique_id=1775557232 groups=["Jugador"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area_jugador" unique_id=783686667]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaJugador" unique_id=783686667]
 position = Vector2(0, -3.9999998)
 scale = Vector2(5, 5)
 shape = SubResource("CapsuleShape2D_vq16u")
@@ -247,12 +247,12 @@ script = ExtResource("40_ycu61")
 
 [node name="EstadoMuerte" type="Node" parent="MaquinaEstado" unique_id=1479154454]
 
-[node name="Area_Espada" type="Area2D" parent="." unique_id=977036717 groups=["Espada"]]
+[node name="AreaEspada" type="Area2D" parent="." unique_id=977036717 groups=["Espada"]]
 
-[node name="Colision_Espada" type="CollisionShape2D" parent="Area_Espada" unique_id=1839350439]
+[node name="Colision_Espada" type="CollisionShape2D" parent="AreaEspada" unique_id=1839350439]
 position = Vector2(64, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_p5c3r")
 debug_color = Color(0.66230726, 0.5138641, 1.92523e-07, 0.41960785)
 
-[connection signal="area_entered" from="Area_Espada" to="MaquinaEstado/EstadoAtaque" method="_on_area_espada_area_entered"]
+[connection signal="area_entered" from="AreaEspada" to="MaquinaEstado/EstadoAtaque" method="_on_area_espada_area_entered"]

@@ -1,9 +1,21 @@
 extends Estado
+
+## Clase que representa el estado normal del jugador.
+##
+## Hereda de Estado y controla las animaciones de movimiento
+## y quietud, además de detectar la acción de ataque
+## para realizar una transición hacia otro estado.
 class_name EstadoNormal
 
+## Las animaciones del jugador.
 @onready var animacion_jugador = $"../../AnimacionJugador"
+
+## Referencia al nodo principal del jugador.
 @onready var jugador = $"../.."
 
+## Inicializa el estado normal del jugador.
+##
+## Habilita el movimiento lateral al ingresar a este estado.
 func entrada():
 	Globales.movimiento_lateral_activado = true
 

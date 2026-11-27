@@ -1,8 +1,24 @@
 extends CharacterBody2D
+
+## Clase que representa al enemigo Mimico del juego.
+##
+## Administra la posición, el desplazamiento, la animación
+## y el comportamiento del enemigo según el nivel en el que se encuentra.
+## También permite esconder al enemigo como un objeto del escenario
+## y eliminarlo cuando es derrotado por el jugador.
 class_name Enemigo
-@onready var animacion_mimico = $Animacion_mimico
+
+## Referencia al AnimatedSprite2D encargado de reproducir
+## las animaciones del Mimico.
+@onready var animacion_mimico: AnimatedSprite2D = $AnimacionMimico
+
+## Identificador del Mimico que permite relacionarlo
+## con el nivel actual.
 @export var numero_de_mimico: int = 0
+
+## Velocidad de desplazamiento del Mimico.
 @export var velo_mimico: int = 150
+
 func _ready():
 	if numero_de_mimico == 1:
 		position = Vector2(716, 90)
@@ -11,8 +27,16 @@ func _ready():
 	if numero_de_mimico == 3:
 		position = Vector2(99, -1275.0)
 
+## Dirección de desplazamiento del enemigo.
 var direccion : Vector2
-func esconder_mimico():
+
+## Esconde al Mimico y lo posiciona como un objeto del escenario.
+##
+## Determina la posición, el frame de animación y la escala
+## según el identificador del enemigo.
+## Espera a que finalice la animación de iluminación
+## antes de modificar su animacion y posición.
+func _esconder_mimico():
 	var posicion_final : Vector2 = Vector2(0,0)
 	
 	if numero_de_mimico == 1:
@@ -40,7 +64,7 @@ func esconder_mimico():
 	
 	direccion.y = 1
 	print("Moviendo nivel %s" % numero_de_mimico)
-	await Globales.animacion_sala.animation_finished
+	await Globales.nodo_animacion_luz.animation_finished
 	print("Movido nivel %s" % numero_de_mimico)
 	direccion.y = 0
 	animacion_mimico.stop()
@@ -48,7 +72,6 @@ func esconder_mimico():
 	animacion_mimico.frame = frame
 	position = posicion_final
 	scale = Vector2(escala,escala)
-	
 
 func _physics_process(delta):
 	#cambia la skin del enemigo en relacion al nivel
@@ -69,8 +92,12 @@ func _physics_process(delta):
 		if Globales.enemigo_matado == true:
 			queue_free()
 
-
+## Se ejecuta cuando se emite la señal nivel_cambiado.
+##
+## Comprueba si el identificador del Mimico coincide
+## con el nivel actual y, en caso afirmativo,
+## ejecuta la función que lo esconde.
 func _on_gameplay_niveles_nivel_cambiado():
 	print(numero_de_mimico == Globales.estado_nivel)
 	if numero_de_mimico == Globales.estado_nivel:
-		esconder_mimico()
+		_esconder_mimico()

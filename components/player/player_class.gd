@@ -1,10 +1,25 @@
-extends Actor
+extends CharacterBody2D
+
+## Controla el comportamiento del jugador.
+##
+## Este script administra el movimiento, las colisiones,
+## las animaciones y las interacciones con los objetos del escenario.
 class_name Player
 
+## Sprite animado encargado de mostrar las animaciones del jugador.
 @export var sprite : AnimatedSprite2D
+
+## Velocidad de movimiento del jugador.
 @export var velocidad : float = 200
+
+## Dirección en la que se desplaza el jugador.
+var direction: Vector2
+
+## Máquina de estados encargada de controlar los diferentes estados del jugador.
 @onready var maquina : MaquinaEstado = get_node("MaquinaEstado")
-@onready var colision_espada = $Area_Espada/Colision_Espada
+
+##Colisión dentro del area espada para moverla de posicion en X dependiendo de la variable direction.
+@onready var colision_espada = $AreaEspada/Colision_Espada
 
 func _physics_process(delta):
 	if Globales.movimiento_lateral_activado:

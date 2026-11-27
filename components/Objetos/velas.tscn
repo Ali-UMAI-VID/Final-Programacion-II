@@ -41,17 +41,17 @@ collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_nnpdg")
 
-[node name="Colision_luz" type="CollisionShape2D" parent="." unique_id=2081842463]
+[node name="ColisionLuz" type="CollisionShape2D" parent="." unique_id=2081842463]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_vq16u")
 debug_color = Color(0.91260296, 9.5683936e-05, 0.7244036, 0.41960785)
 
-[node name="Punto de antorcha" type="PointLight2D" parent="." unique_id=694796335]
+[node name="PuntoDeLuzAntorcha" type="PointLight2D" parent="." unique_id=694796335]
 scale = Vector2(1.0299387, 1.0252732)
 color = Color(0.9421946, 0.729692, 0.26299804, 1)
 texture = ExtResource("1_n3tan")
 
-[node name="Punto de luz" type="PointLight2D" parent="." unique_id=526681638]
+[node name="PuntoDeLuzVela" type="PointLight2D" parent="." unique_id=526681638]
 position = Vector2(-7.6293945e-06, 3.0000076)
 scale = Vector2(3.0185547, 3.0117102)
 color = Color(0.9421946, 0.729692, 0.26299804, 1)
@@ -63,20 +63,20 @@ animation = &"Luz"
 frame = 3
 frame_progress = 1.0
 
-[node name="Area_luz" type="Area2D" parent="." unique_id=2088234198]
+[node name="AreaVela" type="Area2D" parent="." unique_id=2088234198]
 position = Vector2(0, 30)
 
-[node name="Colision_area_luz" type="CollisionShape2D" parent="Area_luz" unique_id=201592330]
+[node name="ColisionAreaLuz" type="CollisionShape2D" parent="AreaVela" unique_id=201592330]
 position = Vector2(0, -30)
 shape = SubResource("CircleShape2D_p5c3r")
 
-[node name="Area_antorcha" type="Area2D" parent="." unique_id=1967465093]
+[node name="AreaAntorcha" type="Area2D" parent="." unique_id=1967465093]
 
-[node name="Colision_area_antorcha" type="CollisionShape2D" parent="Area_antorcha" unique_id=567794412]
+[node name="ColisionAreaAntorcha" type="CollisionShape2D" parent="AreaAntorcha" unique_id=567794412]
 position = Vector2(4, 0)
 shape = SubResource("CircleShape2D_vq16u")
 
-[connection signal="area_entered" from="Area_luz" to="." method="_on_area_luz_area_entered"]
-[connection signal="area_exited" from="Area_luz" to="." method="_on_area_luz_area_exited"]
-[connection signal="area_entered" from="Area_antorcha" to="." method="_on_area_antorcha_area_entered"]
-[connection signal="area_exited" from="Area_antorcha" to="." method="_on_area_antorcha_area_exited"]
+[connection signal="area_entered" from="AreaVela" to="." method="_on_area_vela_area_entered"]
+[connection signal="area_exited" from="AreaVela" to="." method="_on_area_vela_area_exited"]
+[connection signal="area_entered" from="AreaAntorcha" to="." method="_on_area_antorcha_area_entered"]
+[connection signal="area_exited" from="AreaAntorcha" to="." method="_on_area_antorcha_area_exited"]
